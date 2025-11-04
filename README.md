@@ -29,3 +29,19 @@ You can also specify the test data, model, host and port using command-line argu
 python main.py --test_data /path/to/your/test_data.csv --model /path/to/your/model.pkl --host 0.0.0.0 --port 8080
 ```
 
+## Running with Docker
+
+You can also run the application using Docker.
+
+1.  Build the Docker image:
+    ```bash
+    docker build -t energy-explainer-dashboard .
+    ```
+2.  Run the Docker container:
+    ```bash
+    docker run -p 8050:8050 energy-explainer-dashboard
+    ```
+
+The dashboard will be available at `http://localhost:8050`.
+
+
