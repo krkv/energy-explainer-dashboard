@@ -51,6 +51,8 @@ def main():
                         help="Path to the pickled model file.")
     parser.add_argument("--port", type=int, default=8050,
                         help="Port to run the dashboard on.")
+    parser.add_argument("--host", type=str, default="127.0.0.1",
+                        help="Host to run the dashboard on.")
     args = parser.parse_args()
 
     X_test, y_test = load_data(args.test_data)
@@ -71,8 +73,8 @@ def main():
         shap_interaction=False,
     )
 
-    print(f"Starting ExplainerDashboard on http://127.0.0.1:{args.port}/")
-    dashboard.run(port=args.port)
+    print(f"Starting ExplainerDashboard on http://{args.host}:{args.port}/")
+    dashboard.run(host=args.host, port=args.port)
 
 
 if __name__ == "__main__":
